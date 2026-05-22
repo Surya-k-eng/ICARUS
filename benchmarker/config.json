@@ -1,0 +1,46 @@
+{
+    "_comment": "ORB Benchmark Config — edit this file to control all parameters",
+
+    "paths": {
+        "video_path":     "/home/admin/Desktop/cam/Benchmarker/test.mp4",
+        "ref_path":       "/home/admin/Desktop/cam/seed.jpeg",
+        "output_folder":  "output_screenshots",
+        "log_folder":     "run_logs"
+    },
+
+    "detection": {
+        "template_threshold":    0.3,
+        "orb_confirm_threshold": 5,
+        "orb_ratio_test":        0.75,
+        "orb_features":          1500,
+        "scales":                [0.95, 1.05],
+        "zoom_pad":              45,
+        "roi_pad":               120,
+        "lost_expand":           3,
+        "canny_low":             50,
+        "canny_high":            150,
+        "phase_min_resp":        0.005,
+        "pyramid_levels": 2,
+        "pyramid_coarse_thresh": 0.15,
+        "pyramid_refine_pad": 30,
+        "phase_refresh_frames": 15
+
+    },
+
+    "processing": {
+        "frame_step":    2,
+        "max_workers":   2
+    },
+
+    "display": {
+        "display_scale":     0.65,
+        "ref_display_width": 110,
+        "lock_color":        [0, 0, 255],
+        "search_color":      [0, 255, 0]
+    },
+
+    "run_meta": {
+        "experiment_name": "pi5_orb_baseline",
+        "notes":           "Baseline test with 3 scales and 4 workers"
+    }
+}

@@ -1,0 +1,138 @@
+RUN ID: 20260422_215230_76F9A1FF
+======================================================================
+
+CONFIG USED
+======================================================================
+{
+  "_comment": "ORB Benchmark Config \u2014 edit this file to control all parameters",
+  "paths": {
+    "video_path": "/home/admin/Desktop/cam/Benchmarker/test.mp4",
+    "ref_path": "/home/admin/Desktop/cam/seed.jpeg",
+    "output_folder": "output_screenshots",
+    "log_folder": "run_logs"
+  },
+  "detection": {
+    "template_threshold": 0.3,
+    "orb_confirm_threshold": 6.0,
+    "orb_ratio_test": 0.75,
+    "orb_features": 1500,
+    "scales": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "zoom_pad": 45
+  },
+  "processing": {
+    "frame_step": 5,
+    "max_workers": 2
+  },
+  "display": {
+    "display_scale": 0.65,
+    "ref_display_width": 110,
+    "lock_color": [
+      0,
+      0,
+      255
+    ],
+    "search_color": [
+      0,
+      255,
+      0
+    ]
+  },
+  "run_meta": {
+    "experiment_name": "pi5_orb_baseline",
+    "notes": "Baseline test with 3 scales and 4 workers"
+  }
+}
+
+======================================================================
+
+======================================================================
+  PI 5 ORB DETECTION BENCHMARK REPORT
+======================================================================
+
+  RUN INFO
+----------------------------------------------------------------------
+  Run ID        : 20260422_215230_76F9A1FF
+  Experiment    : pi5_orb_baseline
+  Notes         : Baseline test with 3 scales and 4 workers
+  Run datetime  : 2026-04-22 21:52:30
+  Config file   : /home/admin/Desktop/cam/Benchmarker/config.json
+  Code snapshot : code_snapshots/20260422_215230_76F9A1FF.py
+  Master file   : /home/admin/Desktop/cam/Benchmarker/master_snapshots.txt
+
+  CONFIG USED
+----------------------------------------------------------------------
+  video_path           : /home/admin/Desktop/cam/Benchmarker/test.mp4
+  ref_path             : /home/admin/Desktop/cam/seed.jpeg
+  template_threshold   : 0.3
+  orb_confirm_thresh   : 6.0
+  orb_ratio_test       : 0.75
+  orb_features         : 1500
+  scales               : [0.9, 1.0, 1.1]
+  zoom_pad             : 45
+  frame_step           : 5
+  max_workers          : 2
+
+  SYSTEM
+----------------------------------------------------------------------
+  Platform      : Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41
+  CPU cores     : 4
+  Python        : 3.13.5
+  OpenCV        : 4.10.0
+  Workers used  : 2
+
+  VIDEO
+----------------------------------------------------------------------
+  File          : /home/admin/Desktop/cam/Benchmarker/test.mp4
+  Duration      : 14.27s
+  Source FPS    : 30.00
+  Total frames  : 428
+  Processed     : 85  (1 in every 5)
+
+  THROUGHPUT
+----------------------------------------------------------------------
+  Wall time         : 17.33s
+  Effective FPS     : 4.91 fps
+  Equiv. full FPS   : 24.70 fps
+  Time vs realtime  : 121.4%  (SLOWER than realtime)
+
+  PER-OPERATION TIMING  (over 85 frames)
+----------------------------------------------------------------------
+  Frame decode   : avg=6.17ms  min=4.81ms  max=16.91ms  stdev=2.03ms
+  Grayscale cvt  : avg=1.23ms  min=0.84ms  max=6.00ms  stdev=0.69ms
+  Template match : avg=363.59ms  min=323.89ms  max=385.53ms  stdev=9.24ms
+  ORB detect     : avg=2.63ms  min=1.54ms  max=11.38ms  stdev=1.10ms
+  Total/frame    : avg=373.62ms  min=332.39ms  max=403.97ms  stdev=10.60ms
+
+  DETECTION RESULTS
+----------------------------------------------------------------------
+  Template hits (>0.3) : 85 / 85  (100.0%)
+  Template score    : avg=0.647  max=0.979  min=0.443
+  ORB confirmed     : 38 / 85  (44.7%)
+  ORB matches       : avg=18.8  max=36  min=1
+  Screenshots saved : 38
+
+  BOTTLENECK ANALYSIS
+----------------------------------------------------------------------
+  Template match : 363.59ms   97.3%  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+  Frame decode   :   6.17ms    1.7%  
+  ORB detect     :   2.63ms    0.7%  
+  Grayscale cvt  :   1.23ms    0.3%  
+
+  TOP 5 SLOWEST FRAMES
+----------------------------------------------------------------------
+  Frame     5 : total=403.97ms  tmpl=379.54ms  orb=11.38ms  score=0.478  matches=0  NO LOCK
+  Frame    10 : total=398.44ms  tmpl=385.53ms  orb=5.86ms  score=0.478  matches=0  NO LOCK
+  Frame    50 : total=395.10ms  tmpl=374.33ms  orb=2.31ms  score=0.481  matches=0  NO LOCK
+  Frame    75 : total=394.78ms  tmpl=376.56ms  orb=2.75ms  score=0.478  matches=0  NO LOCK
+  Frame    60 : total=392.45ms  tmpl=380.54ms  orb=2.34ms  score=0.479  matches=1  NO LOCK
+
+  VERDICT
+----------------------------------------------------------------------
+  Pi 5 at 4.9 fps below source 30.0 fps. Increase FRAME_STEP to ~7 for real-time.
+
+======================================================================
+

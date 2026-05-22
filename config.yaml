@@ -1,0 +1,77 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# LoFTR Benchmarker v5 — config.yaml
+# ──────────────────────────────────────────────────────────────────────────────
+
+# ── Paths (REQUIRED) ──────────────────────────────────────────────────────────
+scene_image : "scene.jpeg"
+seeds_dir   : "seeds_lr/"        # USE seeds_lr/ not seeds/ — full-res seeds cause scale mismatch
+output_dir  : "output/"
+
+# ── Report metadata ───────────────────────────────────────────────────────────
+report_title : "LoFTR Benchmarker v5 — Drone Seed Match Report"
+author       : ""
+institution  : ""
+notes        : ""
+
+# ── LoFTR model ───────────────────────────────────────────────────────────────
+loftr_pretrained  : "outdoor"
+loftr_max_size    : 640
+
+# ── Confidence gate ───────────────────────────────────────────────────────────
+loftr_conf_adaptive   : true
+loftr_conf_threshold  : 0.01
+
+# ── NMS deduplication ────────────────────────────────────────────────────────
+nms_radius : 3
+
+# ── RANSAC ───────────────────────────────────────────────────────────────────
+# fmatrix_reproj_threshold is in LoFTR-space pixels (before coord rescaling).
+# The code multiplies this by scene_scale automatically.
+# 2.0 is correct — do NOT lower to 1.0, it becomes sub-pixel after scaling.
+ransac_method              : "magsac++"
+fmatrix_reproj_threshold   : 4.0          # was 1.0 — caused near-zero inliers after coord scaling
+fmatrix_confidence         : 0.999
+
+# ── Homography verification ───────────────────────────────────────────────────
+use_homography_verify        : true        # was false — adds geometric precision check
+homography_reproj_threshold  : 5.0
+
+# ── Rotation search ───────────────────────────────────────────────────────────
+rotation_angles : [0, 90, 180, 270]
+rotation_search_window  : 30
+
+# ── Scoring ───────────────────────────────────────────────────────────────────
+score_match_ceiling     : 50
+score_weight_match_ratio: 0.40
+score_weight_conf       : 0.30
+score_weight_spread     : 0.30
+overlap_weight          : 0.15
+degeneracy_threshold    : 1000
+degeneracy_penalty      : 0.5
+
+# ── Detection gates ───────────────────────────────────────────────────────────
+min_matches          : 8
+min_inliers          : 4
+min_inlier_ratio     : 0.01               # was 0.0 — filters spurious matches
+min_detection_score  : 15.0               # was 0.0 — prevents low-confidence detections
+
+# ── Heatmap export ────────────────────────────────────────────────────────────
+export_heatmap : true
+
+# ── Visualisation ─────────────────────────────────────────────────────────────
+kpt_radius  : 3
+draw_bbox   : true
+draw_hull   : true
+
+# ── Scene tiling (v5.1) ───────────────────────────────────────────────────────
+use_tiling          : false
+tile_size           : 512
+tile_overlap        : 0.25
+
+# ── Colour pre-filter (v5.1) ──────────────────────────────────────────────────
+use_color_prefilter : false
+color_kmeans_k      : 4
+color_top_k         : 5
+
+use_pyramid     : true   # master switch, same pattern as use_tiling
+pyramid_levels  : 3       # 3 = full + half + quarter scale

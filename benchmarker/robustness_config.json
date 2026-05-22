@@ -1,0 +1,36 @@
+{
+    "paths": {
+        "video_path": "/home/admin/Desktop/cam/Benchmarker/test.mp4",
+        "output_folder": "robustness_output",
+        "log_folder": "robustness_logs"
+    },
+    "seeds": {
+        "seed_frames": [1, 7, 15, 30, 50, 100, 150, 200, 250, 300],
+        "num_seeds_per_frame": 40,
+        "seed_box_min_size": 50,
+        "seed_box_max_size": 200,
+        "seed_box_aspect_range": [0.5, 2.0],
+        "min_seed_orb_features":5,
+        "random_seed": 42
+    },
+    "detection": {
+        "template_threshold": 0.3,
+        "orb_confirm_threshold": 5,
+        "orb_ratio_test": 0.75,
+        "orb_features": 1500,
+        "scales": [0.95, 1.05],
+        "zoom_pad": 45,
+        "roi_pad": 120,
+        "lost_expand": 3,
+        "canny_low": 50,
+        "canny_high": 150,
+        "phase_min_resp": 0.005,
+        "pyramid_levels": 2,
+        "pyramid_coarse_thresh": 0.15,
+        "pyramid_refine_pad": 30,
+        "phase_refresh_frames": 15
+    },
+    "processing": {
+        "frame_step": 3
+    }
+}
